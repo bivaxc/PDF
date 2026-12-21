@@ -251,7 +251,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
                         panels(vm, "d$bucket", if (bucket < 0) null else bucketLabels[bucket], list, recent = true)
                     }
                 }
-                item(key = "places") { Places(vm, onBrowse) { tab = 2 } }
+                item(key = "places") { Places(vm, onBrowse, openDrive) { tab = 2 } }
             }
             tab == 1 -> {
                 if (rows.isEmpty()) item(key = "empty1") { EmptyHero(stringResource(R.string.files_starred_empty_title), stringResource(R.string.files_starred_empty_body), accent = Candy.Tangerine) }
