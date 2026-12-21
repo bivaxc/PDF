@@ -100,6 +100,15 @@ private const val PanelRows = 20
 @Composable
 fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
     val c = clear
+    val drivePicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        uri?.let { vm.open(it) }
+    }
+    val openDrive = {
+        runCatching { drivePicker.launch(arrayOf("*/*")) }
+            .onFailure { vm.tell("Could not open cloud storage. Make sure Google Drive is installed and signed in.") }
+    }
     val clean = vm.cleanAppearance
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -231,7 +240,7 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
                     ) { pickKind(com.chethan616.clearpdf.engine.DocumentTypes.Kind.All) }
                 }
                 // Recent keeps its other places, as it does with files in it
-                if (tab == 0) item(key = "places") { Places(vm, onBrowse) { tab = 2 } }
+                if (tab == 0) item(key = "places") { Places(vm, onBrowse, openDrive) { tab = 2 } }
             }
             tab == 0 -> {
                 if (rows.isEmpty()) {
@@ -385,11 +394,12 @@ private fun SelectionHeader(vm: AppViewModel, recent: Boolean, onDelete: () -> U
 
 /** Where else files come from. */
 @Composable
-private fun Places(vm: AppViewModel, onBrowse: () -> Unit, onDevice: () -> Unit) {
+private fun Places(vm: AppViewModel, onBrowse: () -> Unit, onDrive: () -> Unit, onDevice: () -> Unit) {
     Column {
         Text(stringResource(R.string.files_places), style = if (vm.cleanAppearance) ClearType.Title else ClearType.Title.glowing(clear), color = clear.ink, modifier = Modifier.padding(start = 24.dp, top = 26.dp, bottom = 8.dp))
         GlassListPanel(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
             Spacer(Modifier.height(4.dp))
+            PlaceRow(LucideIcons.Cloud, stringResource(R.string.files_google_drive), Candy.Mint, onDrive)
             PlaceRow(LucideIcons.Smartphone, stringResource(R.string.home_on_this_device), Candy.Sky, onDevice)
             PlaceRow(LucideIcons.Images, stringResource(R.string.home_photos), Candy.Lemon) { vm.pickPhotosToPdf() }
             PlaceRow(LucideIcons.FolderOpen, stringResource(R.string.home_look_in_other_folders), Candy.Mint, onBrowse)
