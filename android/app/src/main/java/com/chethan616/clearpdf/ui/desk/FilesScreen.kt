@@ -399,7 +399,7 @@ private fun Places(vm: AppViewModel, onBrowse: () -> Unit, onDrive: () -> Unit, 
         Text(stringResource(R.string.files_places), style = if (vm.cleanAppearance) ClearType.Title else ClearType.Title.glowing(clear), color = clear.ink, modifier = Modifier.padding(start = 24.dp, top = 26.dp, bottom = 8.dp))
         GlassListPanel(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
             Spacer(Modifier.height(4.dp))
-            PlaceRow(LucideIcons.Cloud, stringResource(R.string.files_google_drive), Candy.Mint, onDrive)
+            PlaceRow(LucideIcons.FolderOpen, stringResource(R.string.files_google_drive), Candy.Mint, onDrive)
             PlaceRow(LucideIcons.Smartphone, stringResource(R.string.home_on_this_device), Candy.Sky, onDevice)
             PlaceRow(LucideIcons.Images, stringResource(R.string.home_photos), Candy.Lemon) { vm.pickPhotosToPdf() }
             PlaceRow(LucideIcons.FolderOpen, stringResource(R.string.home_look_in_other_folders), Candy.Mint, onBrowse)
