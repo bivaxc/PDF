@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- the wallpaper's sky, so nothing flashes before the first frame -->
-    <color name="window_background">#FFA9BFE2</color>
-    <!-- the adaptive icon's field: the logo was drawn on white -->
-    <color name="ic_launcher_background">#FFFFFFFF</color>
+    <color name="window_background">#FF000000</color>
+    <!-- Pearl Office brand field -->
+    <color name="ic_launcher_background">#FF000000</color>
     <!-- Quick to-do's shortcut icon (#206): the desk list card's deep sage -->
     <color name="shortcut_todo_background">#FF1B6E60</color>
 
@@ -13,7 +13,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowSplashScreenBackground">@color/window_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/white</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/black</item>
     </style>
 
     <!--
